@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { toMinor } from './money.js';
+import { toMinor, today } from './money.js';
 
 const CATEGORIES = ['food', 'transport', 'bills', 'shopping', 'health', 'fun', 'salary', 'other'];
-const today = () => new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
 
 export default function TransactionForm({ editing, onSave, onCancel }) {
   const [form, setForm] = useState(() =>
