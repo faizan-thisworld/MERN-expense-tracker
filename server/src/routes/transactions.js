@@ -2,6 +2,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import { Transaction, CATEGORIES } from '../models/Transaction.js';
+import { RecurringBill } from '../models/RecurringBill.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 
 const router = Router();
@@ -51,6 +52,13 @@ router.patch('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
   const item = await Transaction.findOneAndDelete(ownFilter(req));
   if (!item) return res.status(404).json({ error: 'Not found' });
+  if (item.billId) {
+    // Removing a payment makes the bill due again.
+    await RecurringBill.updateOne(
+      { _id: item.billId, userId: req.userId, lastPaidMonth: item.date.toISOString().slice(0, 7) },
+      { lastPaidMonth: '' },
+    );
+  }
   res.status(204).end();
 });
 
