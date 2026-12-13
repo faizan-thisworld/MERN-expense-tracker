@@ -1,0 +1,9 @@
+{
+  "name": "expense-tracker",
+  "private": true,
+  "scripts": {
+    "build": "npm install --prefix server && npm install --include=dev --prefix client && npm run build --prefix client",
+    "start": "node server/src/server.js",
+    "test": "npm test --prefix server && npm test --prefix client"
+  }
+}
