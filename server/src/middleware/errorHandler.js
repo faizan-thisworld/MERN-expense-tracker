@@ -6,7 +6,7 @@ export function errorHandler(err, req, res, next) {
     const details = err.issues.map((i) => ({ field: i.path.join('.'), message: i.message }));
     return res.status(400).json({ error: 'Invalid input', details });
   }
-  if (err.code === 11000) return res.status(409).json({ error: 'Email already registered' });
+  if (err.code === 11000) return res.status(409).json({ error: 'That record already exists' });
 
   const status = err.status || 500;
   if (status === 500) console.error(err);
