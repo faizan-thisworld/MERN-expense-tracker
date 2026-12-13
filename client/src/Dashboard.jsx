@@ -42,9 +42,11 @@ export default function Dashboard({ version, onChange }) {
   return (
     <section>
       {error && <p role="alert">{error}</p>}
+      <div className="hero">
       <p>Safe to spend today</p>
       <h1 className={data.safeToday < 0 ? 'over' : ''}>{formatMoney(data.safeToday)}</h1>
       <p>{data.daysLeft} days left · {formatMoney(data.upcomingBills)} in unpaid bills</p>
+      </div>
 
       <details open={!settings.monthlyIncomeMinor}>
         <summary>Income and savings goal</summary>
