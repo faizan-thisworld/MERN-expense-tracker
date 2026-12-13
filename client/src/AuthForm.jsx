@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { api } from './api.js';
+import { today } from './money.js';
 
 export default function AuthForm({ onAuth }) {
   const [mode, setMode] = useState('login');
@@ -18,6 +19,10 @@ export default function AuthForm({ onAuth }) {
   return (
     <main>
       <h1>Expense Tracker</h1>
+      <p>Know how much you can safely spend today.</p>
+      <button onClick={() => api.demo(today()).then((d) => onAuth(d.user)).catch((err) => setError(err.message))}>
+        Try the demo
+      </button>
       <form onSubmit={submit}>
         <input name="email" type="email" placeholder="Email" required />
         <input name="password" type="password" placeholder="Password (8+ characters)" minLength={8} required />

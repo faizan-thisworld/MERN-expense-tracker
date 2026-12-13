@@ -16,7 +16,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <span>{user.email}</span>
+        <span>{user.email.endsWith('@demo.local') ? 'Demo account' : user.email}</span>
         <button onClick={() => api.logout().then(() => setUser(null))}>Log out</button>
       </header>
       <Home />

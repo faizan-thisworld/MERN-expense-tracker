@@ -2,6 +2,8 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
+import { randomUUID } from 'node:crypto';
+import { seedDemo } from '../lib/seedDemo.js';
 import { z } from 'zod';
 import { User } from '../models/User.js';
 import { config } from '../config.js';
@@ -37,6 +39,14 @@ router.post('/login', limiter, async (req, res) => {
   const ok = user && (await bcrypt.compare(password, user.passwordHash));
   if (!ok) return res.status(401).json({ error: 'Invalid email or password' });
   startSession(res, user);
+});
+
+router.post('/demo', limiter, async (req, res) => {
+  const { today } = z.object({ today: z.string().date() }).parse(req.body);
+  const passwordHash = await bcrypt.hash(randomUUID(), 10);
+  const user = await User.create({ email: `demo-${randomUUID()}@demo.local`, passwordHash, isDemo: true });
+  await seedDemo(user, today);
+  startSession(res, user, 201);
 });
 
 router.post('/logout', (req, res) => {

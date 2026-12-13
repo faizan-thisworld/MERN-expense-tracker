@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     monthlyIncomeMinor: money,
     savingsGoalMinor: money,
+    isDemo: { type: Boolean, default: false },
   },
   { timestamps: true },
 );
