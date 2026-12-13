@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import AuthForm from './AuthForm.jsx';
-import Transactions from './Transactions.jsx';
+import Home from './Home.jsx';
 
 export default function App() {
   const [user, setUser] = useState(undefined); // undefined = still checking
@@ -19,7 +19,7 @@ export default function App() {
         <span>{user.email}</span>
         <button onClick={() => api.logout().then(() => setUser(null))}>Log out</button>
       </header>
-      <Transactions />
+      <Home />
     </main>
   );
 }

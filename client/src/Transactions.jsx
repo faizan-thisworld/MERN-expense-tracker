@@ -3,7 +3,7 @@ import { api } from './api.js';
 import { formatMoney } from './money.js';
 import TransactionForm from './TransactionForm.jsx';
 
-export default function Transactions() {
+export default function Transactions({ version, onChange }) {
   const [data, setData] = useState({ items: [], pages: 1 });
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState(null);
@@ -17,7 +17,7 @@ export default function Transactions() {
     } catch (err) {
       setError(err.message);
     }
-  }, [page]);
+  }, [page, version]); // reload when a bill is paid
 
   useEffect(() => { load(); }, [load]);
 
@@ -26,6 +26,7 @@ export default function Transactions() {
       setError('');
       await action();
       await load();
+      onChange();
       return true;
     } catch (err) {
       setError(err.message);
