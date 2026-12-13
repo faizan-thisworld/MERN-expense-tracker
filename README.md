@@ -1,27 +1,25 @@
 # Expense Tracker
-Answers one question: how much can I safely spend today?
+**How much can I safely spend today?** Most trackers only record the past. This one reserves your bills and savings goal first, then spreads what is left over the rest of the month.
 
-## Run the API (Node 20.6+)
-    cd server
-    cp .env.example .env    # add your Atlas URI and a secret
-    npm install
-    npm run dev
+## Features
+- Daily safe-to-spend number
+- Recurring bills, reserved before they are paid
+- CSV bank statement import with preview, duplicate detection and bill matching
+- One-click demo with sample data
 
-## API
-| Method | Path | Body |
-|---|---|---|
-| POST | /api/auth/register | email, password |
-| POST | /api/auth/login | email, password |
-| POST | /api/auth/logout | |
-| GET | /api/auth/me | |
+**Stack:** React, Vite, Express 5, MongoDB (Mongoose), Zod
 
-## Decisions
-- JWT in an httpOnly, SameSite=Lax cookie, so page scripts cannot read it.
-- Money is stored as integer minor units to avoid float errors.
-- `app.js` is separate from `server.js` so tests can import the app.
+## Run locally (Node 20.6+)
+    cd server && cp .env.example .env && npm install && npm run dev
+    cd client && npm install && npm run dev     # second terminal
 
-## Run the client (second terminal)
-    cd client && npm install && npm run dev
+## Test
+    npm test
 
-## Transactions API (signed in)
-`GET /api/transactions?page=1`, `POST /api/transactions`, `PATCH` and `DELETE /api/transactions/:id`
+## Deploy (for example, a Render web service)
+- Build command: `npm run build`
+- Start command: `npm start`
+- Environment: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`
+- In Atlas, allow your host's outbound IP addresses under Network Access
+
+More: [architecture, API and decisions](docs/ARCHITECTURE.md)
