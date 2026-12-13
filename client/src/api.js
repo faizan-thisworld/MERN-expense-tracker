@@ -11,6 +11,11 @@ async function request(path, method = 'GET', body) {
 }
 
 export const api = {
+  dashboard: (today) => request(`/dashboard?today=${today}`),
+  saveSettings: (settings) => request('/settings', 'PUT', settings),
+  addBill: (bill) => request('/bills', 'POST', bill),
+  payBill: (id, date) => request(`/bills/${id}/pay`, 'POST', { date }),
+  removeBill: (id) => request(`/bills/${id}`, 'DELETE'),
   me: () => request('/auth/me'),
   auth: (mode, creds) => request(`/auth/${mode}`, 'POST', creds),
   logout: () => request('/auth/logout', 'POST'),
