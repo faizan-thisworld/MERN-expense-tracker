@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Dashboard from './Dashboard.jsx';
+import Import from './Import.jsx';
 import Transactions from './Transactions.jsx';
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <Dashboard version={version} onChange={refresh} />
+      <Import onChange={refresh} />
       <h2>Transactions</h2>
       <Transactions version={version} onChange={refresh} />
     </>

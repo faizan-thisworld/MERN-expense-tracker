@@ -11,6 +11,8 @@ async function request(path, method = 'GET', body) {
 }
 
 export const api = {
+  previewImport: (rows) => request('/import/preview', 'POST', { rows }),
+  importRows: (rows) => request('/import', 'POST', { rows }),
   dashboard: (today) => request(`/dashboard?today=${today}`),
   saveSettings: (settings) => request('/settings', 'PUT', settings),
   addBill: (bill) => request('/bills', 'POST', bill),
