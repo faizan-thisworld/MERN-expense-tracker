@@ -10,6 +10,7 @@ const schema = new mongoose.Schema(
     category: { type: String, enum: CATEGORIES, required: true },
     date: { type: Date, required: true },
     note: { type: String, trim: true, maxlength: 140, default: '' },
+    billId: { type: mongoose.Schema.Types.ObjectId, ref: 'RecurringBill' }, // set when paying a bill
   },
   { timestamps: true },
 );
