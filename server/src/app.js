@@ -2,6 +2,8 @@ import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.js';
+import billRoutes from './routes/bills.js';
+import dashboardRoutes from './routes/dashboard.js';
 import transactionRoutes from './routes/transactions.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
@@ -13,5 +15,7 @@ app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/bills', billRoutes);
+app.use('/api', dashboardRoutes);
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 app.use(errorHandler);
