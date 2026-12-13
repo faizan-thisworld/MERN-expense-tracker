@@ -47,7 +47,7 @@ export default function Import({ onChange }) {
 
   const confirm = () =>
     run(async () => {
-      const { imported } = await api.importRows(preview.map(({ status, ...r }) => r));
+      const { imported } = await api.importRows(preview.map(({ status, billName, suggested, ...r }) => r));
       setPreview(null);
       setMessage(`Imported ${imported} transactions.`);
       onChange();
@@ -90,6 +90,12 @@ export default function Import({ onChange }) {
                   onChange={() => setPreview(preview.map((p, j) => (j === i ? { ...p, selected: !p.selected } : p)))}
                 />
                 <span>{r.date} · {r.note} · {r.category} {r.status !== 'new' && <em>({r.status})</em>}</span>
+                {r.billName && (
+                  <label>
+                    <input type="checkbox" checked={Boolean(r.billId)} onChange={() => setPreview(preview.map((p, j) => (j === i ? { ...p, billId: p.billId ? undefined : p.suggested ?? r.billId, suggested: p.suggested ?? r.billId } : p)))} />
+                    pays {r.billName}
+                  </label>
+                )}
                 <strong>{r.type === 'income' ? '+' : '−'}{formatMoney(r.amountMinor)}</strong>
               </li>
             ))}
