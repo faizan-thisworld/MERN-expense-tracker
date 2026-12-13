@@ -19,3 +19,9 @@ Answers one question: how much can I safely spend today?
 - JWT in an httpOnly, SameSite=Lax cookie, so page scripts cannot read it.
 - Money is stored as integer minor units to avoid float errors.
 - `app.js` is separate from `server.js` so tests can import the app.
+
+## Run the client (second terminal)
+    cd client && npm install && npm run dev
+
+## Transactions API (signed in)
+`GET /api/transactions?page=1`, `POST /api/transactions`, `PATCH` and `DELETE /api/transactions/:id`
